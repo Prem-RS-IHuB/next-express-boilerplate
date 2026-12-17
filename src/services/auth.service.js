@@ -6,6 +6,19 @@ const ApiError = require('../utils/ApiError');
 const { tokenTypes } = require('../config/tokens');
 
 /**
+ * Build metadata payload for an authenticated login event
+ * @param {User} user
+ * @param {string} [source='web']
+ * @returns {Object}
+ */
+const buildLoginMetadata = (user, source = 'web') => ({
+  userId: user.id,
+  role: user.role,
+  source,
+  timestamp: new Date().toISOString(),
+});
+
+/**
  * Login with username and password
  * @param {string} email
  * @param {string} password
@@ -91,6 +104,7 @@ const verifyEmail = async (verifyEmailToken) => {
 };
 
 module.exports = {
+  buildLoginMetadata,
   loginUserWithEmailAndPassword,
   logout,
   refreshAuth,
