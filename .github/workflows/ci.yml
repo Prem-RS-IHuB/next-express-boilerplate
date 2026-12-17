@@ -32,4 +32,13 @@ jobs:
         run: cp .env.example .env
 
       - name: Run npm test
-        run: npm test
+        run: npx jest -i --colors --verbose --detectOpenHandles --reporters=default --reporters=jest-junit
+        env:
+          JEST_JUNIT_OUTPUT_FILE: test-results.xml
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results.xml
