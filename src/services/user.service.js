@@ -24,7 +24,8 @@ const createUser = async (userBody) => {
  * @returns {Promise<QueryResult>}
  */
 const queryUsers = async (filter, options) => {
-  const users = await User.paginate(filter, options);
+  const queryOptions = { limit: 20, ...options };
+  const users = await User.paginate(filter, queryOptions);
   return users;
 };
 
