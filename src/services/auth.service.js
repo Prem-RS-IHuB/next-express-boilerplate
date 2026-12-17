@@ -26,9 +26,10 @@ const buildLoginMetadata = (user, source = 'web') => ({
  */
 const loginUserWithEmailAndPassword = async (email, password) => {
   const user = await userService.getUserByEmail(email);
-  if (!user || !(await user.isPasswordMatch(password))) {
+  if (!user || !(await user.isPasswordMatch(password)) || !user.isEmailVerified) {
     throw new ApiError(httpStatus.UNAUTHORIZED, 'Incorrect email or password');
   }
+  buildLoginMetadata(user);
   return user;
 };
 
