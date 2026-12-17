@@ -1,6 +1,7 @@
 const httpStatus = require('http-status');
 const { User } = require('../models');
 const ApiError = require('../utils/ApiError');
+const sessionCache = require('../utils/sessionCache');
 
 /**
  * Create a user
@@ -24,6 +25,7 @@ const createUser = async (userBody) => {
  * @returns {Promise<QueryResult>}
  */
 const queryUsers = async (filter, options) => {
+  await sessionCache.getSession('users:query');
   const users = await User.paginate(filter, options);
   return users;
 };
