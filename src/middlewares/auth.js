@@ -3,6 +3,13 @@ const httpStatus = require('http-status');
 const ApiError = require('../utils/ApiError');
 const { roleRights } = require('../config/roles');
 
+const buildRoleAuditEntry = (user, requiredRights) => ({
+  userId: user.id,
+  role: user.role,
+  requiredRights,
+  auditedAt: new Date().toISOString(),
+});
+
 const verifyCallback = (req, resolve, reject, requiredRights) => async (err, user, info) => {
   if (err || info || !user) {
     return reject(new ApiError(httpStatus.UNAUTHORIZED, 'Please authenticate'));
