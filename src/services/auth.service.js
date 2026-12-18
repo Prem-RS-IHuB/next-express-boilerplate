@@ -6,6 +6,19 @@ const ApiError = require('../utils/ApiError');
 const { tokenTypes } = require('../config/tokens');
 
 /**
+ * Build metadata payload for an authenticated login event
+ * @param {User} user
+ * @param {string} [source='web']
+ * @returns {Object}
+ */
+const buildLoginMetadata = (user, source = 'web') => ({
+  userId: user.id,
+  role: user.role,
+  source,
+  timestamp: new Date().toISOString(),
+});
+
+/**
  * Login with username and password
  * @param {string} email
  * @param {string} password
@@ -13,9 +26,10 @@ const { tokenTypes } = require('../config/tokens');
  */
 const loginUserWithEmailAndPassword = async (email, password) => {
   const user = await userService.getUserByEmail(email);
-  if (!user || !(await user.isPasswordMatch(password))) {
+  if (!user || !(await user.isPasswordMatch(password)) || !user.isEmailVerified) {
     throw new ApiError(httpStatus.UNAUTHORIZED, 'Incorrect email or password');
   }
+  buildLoginMetadata(user);
   return user;
 };
 
@@ -91,6 +105,7 @@ const verifyEmail = async (verifyEmailToken) => {
 };
 
 module.exports = {
+  buildLoginMetadata,
   loginUserWithEmailAndPassword,
   logout,
   refreshAuth,
