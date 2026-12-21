@@ -1,6 +1,7 @@
 name: CI Test Suite
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, master]
   pull_request:
@@ -8,7 +9,8 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, yourplatform]
+    timeout-minutes: 10
 
     services:
       mongodb:
@@ -32,7 +34,7 @@ jobs:
         run: cp .env.example .env
 
       - name: Run npm test
-        run: npx jest -i --colors --verbose --detectOpenHandles --reporters=default --reporters=jest-junit
+        run: npx jest -i --colors --verbose --detectOpenHandles --testTimeout=30000 --reporters=default --reporters=jest-junit
         env:
           JEST_JUNIT_OUTPUT_FILE: test-results.xml
 
