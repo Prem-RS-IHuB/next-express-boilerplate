@@ -9,7 +9,7 @@ on:
 
 jobs:
   test:
-    runs-on: [self-hosted, yourplatform]
+    runs-on: [self-hosted, SNS_Workbench]
     timeout-minutes: 10
 
     services:
